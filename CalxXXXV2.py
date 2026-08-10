@@ -70,6 +70,9 @@ n_escolas = st.sidebar.number_input(
 distancia_cidade = st.sidebar.number_input(
     "Distância da Cidade (km)", min_value=0, max_value=2000, value=250, step=50
 )
+Comissao_Parceiro = st.sidebar.number_input(
+    "Comissão Parceiro (%)", min_value=0, max_value=50, value=5, step=5
+)
 
 # --- CÁLCULOS LOGÍSTICOS E OPERACIONAIS ---
 dias_necessarios = int(np.ceil(n_escolas / ESCOLAS_DIA_EQUIPE))
@@ -97,7 +100,8 @@ custo_base = (
 )
 
 # --- FATURAMENTO E IMPOSTOS ---
-receita_total = custo_base * MULTIPLICADOR
+
+receita_total = custo_base * MULTIPLICADOR*((1- ISS - PC)/((1- Comissao_Parceiro/100) - ISS - PC ))
 receita_por_escola = receita_total / n_escolas
 
 comissao_edum_valor = receita_total * COMISSAO_EDUM
